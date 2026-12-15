@@ -53,7 +53,7 @@ export default function NameCell({ row, players, teamId, onChange, onRename }: P
         {pending && (
           <>
             <span className="text-amber-300">Suggested{row.score ? ` ${Math.round(row.score * 100)}%` : ""}</span>
-            <button type="button" onClick={() => onChange({ confirmed: true, alias: !!row.rawName.trim() })} className="min-h-0 min-w-0 rounded bg-amber-400/20 px-2 py-0.5 text-amber-200">Confirm</button>
+            <button type="button" onClick={() => onChange({ confirmed: true, alias: !!row.rawName.trim() })} className="mobile-touch-action min-h-0 min-w-0 rounded bg-amber-400/20 px-2 py-0.5 text-amber-200">Confirm</button>
           </>
         )}
         {row.kind === "none" && <span className="text-destructive">Choose a player, create new, or ignore</span>}

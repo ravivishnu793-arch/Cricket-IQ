@@ -33,7 +33,7 @@ export default function Compare() {
   return (
     <div>
       <h1 className="mb-4 text-2xl text-glow">Head to Head</h1>
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+      <div className="compare-pickers grid grid-cols-[1fr_auto_1fr] items-center gap-2">
         <PlayerPicker label="Player A" players={list} value={a.id} onChange={(id) => set("a", id)} />
         <motion.div className="grid h-12 w-12 place-items-center rounded-full bg-background font-display text-lg font-black text-amber-400"
           animate={reduce ? undefined : { scale: [1, 1.12, 1], boxShadow: ["0 0 8px hsl(193 100% 50%/.6)", "0 0 22px hsl(38 92% 50%/.8)", "0 0 8px hsl(193 100% 50%/.6)"] }}
@@ -41,7 +41,7 @@ export default function Compare() {
         <PlayerPicker label="Player B" players={list} value={b.id} onChange={(id) => set("b", id)} />
       </div>
       <div className="mt-2 grid grid-cols-2 text-center text-sm font-semibold">
-        <span className="text-primary">{a.name}</span><span className="text-amber-400">{b.name}</span>
+        <span className="compare-player-name text-primary">{a.name}</span><span className="compare-player-name text-amber-400">{b.name}</span>
       </div>
 
       <div className="glass-card mt-3 rounded-lg p-4" key={a.id + b.id}>

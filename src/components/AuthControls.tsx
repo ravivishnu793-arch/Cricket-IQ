@@ -7,7 +7,7 @@ export default function AuthControls() {
   const { user, isAdmin, loading, signOut } = useAuth();
   if (loading) return <div className="h-11 w-11" />;
   if (!user) {
-    return <Link to="/auth" className="flex items-center gap-1.5 rounded-full border border-primary/40 px-4 text-sm text-primary"><LogIn size={16} />Sign in</Link>;
+    return <Link to="/auth" className="mobile-sign-in flex items-center gap-1.5 rounded-full border border-primary/40 px-4 text-sm text-primary"><LogIn size={16} />Sign in</Link>;
   }
   return (
     <div className="flex items-center">

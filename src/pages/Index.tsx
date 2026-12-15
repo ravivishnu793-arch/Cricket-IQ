@@ -12,6 +12,8 @@ const LINKS = [
   { to: "/cricket-analyst", label: "Analyst", icon: Bot },
 ];
 
+const initials = (name: string) => name.split(/\s+/).filter(Boolean).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
+
 export default function Index() {
   const players = usePlayers(), teams = useTeams();
   if (players.isLoading) return <p className="text-muted-foreground">Loading tournament…</p>;
@@ -30,17 +32,27 @@ export default function Index() {
       <h1 className="text-2xl text-glow">Tournament Dashboard</h1>
       <div className="grid gap-4 sm:grid-cols-2">
         {topScorer && (
-          <div className="glass-card rounded-lg p-5">
-            <div className="text-[11px] uppercase tracking-widest text-muted-foreground">Top scorer</div>
-            <AnimatedCounter value={topScorer.runs} className="font-display text-5xl font-black text-perf-excellent drop-shadow-[0_0_12px_hsl(160_84%_45%/0.6)]" />
-            <div className="mt-1 font-semibold">{topScorer.name}</div>
+          <div className="glass-card flex items-center justify-between gap-4 rounded-lg p-5">
+            <div className="min-w-0">
+              <div className="text-[11px] uppercase tracking-widest text-muted-foreground">Top scorer</div>
+              <AnimatedCounter value={topScorer.runs} className="font-display text-5xl font-black text-perf-excellent drop-shadow-[0_0_12px_hsl(160_84%_45%/0.6)]" />
+              <div className="mt-1 truncate font-semibold">{topScorer.name}</div>
+            </div>
+            {topScorer.imageUrl
+              ? <img src={topScorer.imageUrl} alt={`${topScorer.name} portrait`} className="h-16 w-16 shrink-0 rounded-full border-2 border-primary/30 object-cover shadow-cyan sm:h-20 sm:w-20" />
+              : <div aria-label={`${topScorer.name} avatar`} className="grid h-16 w-16 shrink-0 place-items-center rounded-full border-2 border-primary/30 bg-cyan/20 font-display text-xl font-black text-primary shadow-cyan sm:h-20 sm:w-20">{initials(topScorer.name)}</div>}
           </div>
         )}
         {topBowler && (
-          <div className="glass-card rounded-lg p-5">
-            <div className="text-[11px] uppercase tracking-widest text-muted-foreground">Top wicket taker</div>
-            <AnimatedCounter value={topBowler.wickets} className="font-display text-5xl font-black text-amber-400 drop-shadow-[0_0_12px_hsl(38_92%_50%/0.6)]" />
-            <div className="mt-1 font-semibold">{topBowler.name}</div>
+          <div className="glass-card flex items-center justify-between gap-4 rounded-lg p-5">
+            <div className="min-w-0">
+              <div className="text-[11px] uppercase tracking-widest text-muted-foreground">Top wicket taker</div>
+              <AnimatedCounter value={topBowler.wickets} className="font-display text-5xl font-black text-amber-400 drop-shadow-[0_0_12px_hsl(38_92%_50%/0.6)]" />
+              <div className="mt-1 truncate font-semibold">{topBowler.name}</div>
+            </div>
+            {topBowler.imageUrl
+              ? <img src={topBowler.imageUrl} alt={`${topBowler.name} portrait`} className="h-16 w-16 shrink-0 rounded-full border-2 border-primary/30 object-cover shadow-cyan sm:h-20 sm:w-20" />
+              : <div aria-label={`${topBowler.name} avatar`} className="grid h-16 w-16 shrink-0 place-items-center rounded-full border-2 border-primary/30 bg-cyan/20 font-display text-xl font-black text-primary shadow-cyan sm:h-20 sm:w-20">{initials(topBowler.name)}</div>}
           </div>
         )}
       </div>

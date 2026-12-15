@@ -46,7 +46,7 @@ export default function TeamPicker({ label, value, raw, teams, onPick }:
       {!value && printed && !open && (
         <p className="mt-1 text-[11px] text-amber-300">
           The scorecard says “{printed}”, which isn’t one of your teams.{" "}
-          <button type="button" onClick={() => start(printed)} className="min-h-0 min-w-0 rounded bg-amber-400/20 px-2 py-0.5 text-amber-200">Create team “{printed}”</button>
+          <button type="button" onClick={() => start(printed)} className="mobile-touch-action min-h-0 min-w-0 rounded bg-amber-400/20 px-2 py-0.5 text-amber-200">Create team “{printed}”</button>
         </p>
       )}
 

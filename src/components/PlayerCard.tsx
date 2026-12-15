@@ -1,7 +1,5 @@
 import { Crown } from "lucide-react";
 import TiltCard from "./TiltCard";
-import PlayerBadges from "./PlayerBadges";
-import { earnedBadges } from "@/lib/badges";
 import { fmt, pSR } from "@/lib/cricket";
 import type { PlayerStats } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -33,7 +31,6 @@ export default function PlayerCard({ player: p, teamName, selected, onSelectComp
           </div>
         ))}
       </div>
-      <div className="mt-3"><PlayerBadges badges={earnedBadges(p)} /></div>
       <label className="mt-3 flex cursor-pointer items-center gap-2 text-xs text-muted-foreground" onClick={(e) => e.stopPropagation()}>
         <input type="checkbox" checked={selected} onChange={onSelectCompare} className="h-4 w-4 accent-[hsl(193_100%_50%)]" />
         Compare
