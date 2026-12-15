@@ -45,6 +45,13 @@
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(0, 198, 255, 0.2);
   }
+  .team-neon-card {
+    border: 2px solid var(--team-accent);
+    box-shadow: 0 0 0 transparent;
+  }
+  .team-neon-card:hover, .team-neon-card:focus-visible {
+    box-shadow: 0 0 22px color-mix(in srgb, var(--team-accent) 38%, transparent);
+  }
   .text-glow { text-shadow: 0 0 8px hsl(193 100% 50%); }
 
   .player-holo-card { position: relative; overflow: hidden; transform-style: preserve-3d; }

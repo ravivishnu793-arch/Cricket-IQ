@@ -26,6 +26,7 @@ export interface MatchInnings {
 export interface Team {
   id: string; name: string; shortName: string; logoUrl?: string | null;
   matchesPlayed: number; matchesWon: number; matchesLost: number; winPercentage: number;
+  captainId?: string | null; viceCaptainId?: string | null;
 }
 
 export type MatchStatus = "upcoming" | "live" | "completed";

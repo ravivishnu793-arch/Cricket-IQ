@@ -9,7 +9,7 @@ Copy-Item .env.example .env   # then fill in your Supabase URL + anon key
 npm run dev
 ```
 
-Run `001_cricketiq_schema.sql` in the Supabase SQL editor first.
+Run `001_cricketiq_schema.sql` and then `009_team_management.sql` in the Supabase SQL editor for a fresh database. When upgrading an existing database, run any required numbered updates in order through `009_team_management.sql` so the admin team editor and public team cards have their required fields.
 
 ## Structure
 - `src/lib/cricket.ts`  base-6 overs math, SR / average / economy, form guide

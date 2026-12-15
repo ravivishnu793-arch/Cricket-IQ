@@ -77,17 +77,47 @@ export async function deletePlayer(id: string) {
 }
 
 // ---------- teams ----------
-export interface TeamInput { id?: string; name: string; shortName: string; imageFile?: File | null }
+export interface TeamInput {
+  id?: string; name: string; shortName: string; imageFile?: File | null;
+  matchesPlayed?: number; wins?: number; losses?: number; captainId?: string | null; viceCaptainId?: string | null; squadIds?: string[];
+}
 
 export async function saveTeam(i: TeamInput): Promise<string> {
   const s = db();
-  const row = { name: i.name.trim(), short_name: i.shortName.trim() || null };
+  const matchesPlayed = Math.max(0, Math.trunc(i.matchesPlayed ?? 0));
+  const wins = Math.max(0, Math.trunc(i.wins ?? 0));
+  const losses = Math.max(0, Math.trunc(i.losses ?? 0));
+  const winPercentage = matchesPlayed > 0 ? Number(((wins / matchesPlayed) * 100).toFixed(2)) : 0;
+  const captainId = i.captainId || null;
+  const viceCaptainId = i.viceCaptainId || null;
+  const squadIds = [...new Set([...(i.squadIds ?? []), ...(captainId ? [captainId] : []), ...(viceCaptainId ? [viceCaptainId] : [])])];
+  const row = {
+    name: i.name.trim(), short_name: i.shortName.trim() || null,
+    matches_played: matchesPlayed, matches_won: wins, matches_lost: losses, wins, losses, win_percentage: winPercentage,
+    captain_id: captainId, vice_captain_id: viceCaptainId,
+  };
   let id = i.id;
   if (id) ok(await s.from("teams").update(row).eq("id", id));
   else id = ok<any>(await s.from("teams").insert(row).select("id").single()).id as string;
   if (i.imageFile) {
     const url = await uploadImage("team-logos", id, i.imageFile);
     ok(await s.from("teams").update({ logo_url: url }).eq("id", id));
+  }
+
+  const previous = (ok(await s.from("team_players").select("player_id").eq("team_id", id)) ?? []) as { player_id: string }[];
+  const affected = [...new Set([...previous.map((m) => m.player_id), ...squadIds])];
+  const removed = previous.map((m) => m.player_id).filter((playerId) => !squadIds.includes(playerId));
+  if (removed.length) ok(await s.from("team_players").delete().eq("team_id", id).in("player_id", removed));
+  if (squadIds.length) ok(await s.from("team_players").upsert(
+    squadIds.map((playerId) => ({ team_id: id, player_id: playerId, is_captain: playerId === captainId })),
+    { onConflict: "team_id,player_id" },
+  ));
+
+  if (affected.length) {
+    ok(await s.from("players").update({ is_captain: false }).in("id", affected));
+    const activeCaptains = (ok(await s.from("team_players").select("player_id").in("player_id", affected).eq("is_captain", true)) ?? []) as { player_id: string }[];
+    const captainIds = [...new Set(activeCaptains.map((m) => m.player_id))];
+    if (captainIds.length) ok(await s.from("players").update({ is_captain: true }).in("id", captainIds));
   }
   return id;
 }
@@ -152,9 +182,9 @@ export async function deleteMatch(id: string) {
 }
 
 // ---------- database version ----------
-/** Bump when a new database script must be run. The matching script is 008_repair_latest.sql. */
-export const REQUIRED_DB_VERSION = 8;
-/** null = the check function is missing, i.e. the database is older than version 8. */
+/** Bump when a new database script must be run. The matching script is 009_team_management.sql. */
+export const REQUIRED_DB_VERSION = 9;
+/** null = the check function is missing, i.e. the database is older than version 9. */
 export async function fetchDbVersion(): Promise<number | null> {
   const { data, error } = await db().rpc("db_version");
   return error ? null : Number(data);

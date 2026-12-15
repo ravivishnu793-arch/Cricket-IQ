@@ -33,11 +33,12 @@ export async function fetchPlayers(): Promise<PlayerStats[]> {
 export async function fetchTeams(): Promise<Team[]> {
   if (!supabase) return MOCK_TEAMS;
   const { data, error } = await supabase
-    .from("teams").select("id,name,short_name,logo_url,matches_played,matches_won,matches_lost,win_percentage").order("name");
+    .from("teams").select("id,name,short_name,logo_url,matches_played,matches_won,matches_lost,win_percentage,wins,losses,captain_id,vice_captain_id").order("name");
   if (error) throw error;
   return (data ?? []).map((t: any) => ({
     id: t.id, name: t.name, shortName: t.short_name ?? t.name, logoUrl: t.logo_url,
-    matchesPlayed: n(t.matches_played), matchesWon: n(t.matches_won), matchesLost: n(t.matches_lost), winPercentage: n(t.win_percentage),
+    matchesPlayed: n(t.matches_played), matchesWon: n(t.wins ?? t.matches_won), matchesLost: n(t.losses ?? t.matches_lost), winPercentage: n(t.win_percentage),
+    captainId: t.captain_id ?? null, viceCaptainId: t.vice_captain_id ?? null,
   }));
 }
 
