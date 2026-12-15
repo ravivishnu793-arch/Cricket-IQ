@@ -8,11 +8,11 @@ export default function PlayerPicker({ players, value, onChange, label }:
   const filtered = players.filter((p) => p.name.toLowerCase().includes(q.toLowerCase()));
   return (
     <div className="relative">
-      <input aria-label={label} placeholder="Search player…" value={open ? q : sel?.name ?? ""}
+      <input type="search" inputMode="search" autoComplete="off" autoCapitalize="none" aria-label={label} placeholder="Search player…" value={open ? q : sel?.name ?? ""}
         onFocus={() => { setQ(""); setOpen(true); }} onChange={(e) => setQ(e.target.value)} onBlur={() => setTimeout(() => setOpen(false), 150)}
-        className="min-h-[44px] w-full rounded-md border border-input bg-popover px-3 text-sm outline-none focus:border-primary" />
+        className="mobile-player-search min-h-[44px] w-full rounded-md border border-input bg-popover px-3 text-sm outline-none focus:border-primary" />
       {open && (
-        <ul className="absolute z-20 mt-1 max-h-56 w-full overflow-auto rounded-md border border-border bg-popover shadow-cyan">
+        <ul className="mobile-player-options absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-md border border-border bg-popover shadow-cyan">
           {filtered.length === 0 && <li className="px-3 py-2 text-sm text-muted-foreground">No match</li>}
           {filtered.map((p) => (
             <li key={p.id} onPointerDown={() => { onChange(p.id); setOpen(false); }}
